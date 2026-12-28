@@ -38,6 +38,7 @@ Samostatný **produktový web** bezpečnostních dveří PREMIUM 60 (výrobce GE
 - Po sestavení `prerender()` (Playwright, cestu k prohlížeči lze dát v proměnné `CHROME`) vloží karty prodejců, mapu a legendu přímo do HTML, aby je vyhledávače viděly bez JS.
 - Interní odkazy na úvod jsou `./` (ne `index.html`), shodně s canonical.
 - Obrázky: velké fotky ve WebP, všechny `<img>` mají width/height; písmo Archivo hostované na webu (`fonts/`, @font-face ve `spolecne.css`) – žádné Google Fonts (GDPR).
+- Roční kontrolu protipožárních dveří neoznačovat za povinnou (Zdeněk 28. 12. 2026): záleží na požárně bezpečnostním řešení domu.
 - FAQ jen z ověřených údajů na webu – nic nepřidávat bez zdroje.
 
 ## Údaje o dveřích

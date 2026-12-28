@@ -57,11 +57,13 @@ A = [
  "cta":CERT,"cta_t":"Certifikáty ke stažení","cta_x":"NBÚ, TREZOR TEST i PAVUS v PDF."},
 
 {"den":"2026-11-20","slug":"protipozarni-dvere-rocni-kontrola","kat":"Protipožární dveře",
- "titulek":"Protipožární dveře v bytě: povinná roční kontrola",
- "perex":"Protipožární dveře v bytě musí mít pravidelnou roční kontrolu. Co to znamená a na co u nich dbát.",
+ "titulek":"Protipožární dveře v bytě: kdy je potřeba roční kontrola",
+ "perex":"Kdy je u protipožárních dveří v bytě potřeba roční kontrola, kdo to určuje a na co u nich dbát.",
  "obsah":"""<p>PREMIUM 60 jsou i protipožární dveře (EI 60). Na protipožární dveře se vztahují pravidla, na která se často zapomíná.</p>
-<h2>Roční kontrola je povinná</h2>
-<p>Požárně bezpečnostní zařízení, kam protipožární dveře patří, se podle vyhlášky č. 246/2001 Sb. kontroluje nejméně jednou ročně. Kontrola ověří, že dveře plní svou funkci – tedy že samy dovřou a těsní.</p>
+<h2>Kdy je roční kontrola potřeba</h2>
+<p>Pravidelnou kontrolu provozuschopnosti musí mít dveře, které jsou podle požárně bezpečnostního řešení domu požárním uzávěrem. Jestli to platí i pro vstupní dveře vašeho bytu, záleží na konkrétním domě. Zeptejte se správce domu nebo SVJ.</p>
+<h2>Seřízení se vyplatí i jinde</h2>
+<p>Dveře se časem sedají a těsnění stárne. I tam, kde kontrola potřeba není, je dobré nechat dveře jednou za čas seřídit a promazat.</p>
 <h2>Nikdy je nepodkládejte</h2>
 <p>Protipožární dveře nesmí být zaklínované ani podložené rohožkou. Při požáru musí samy dovřít, jinak ztrácejí smysl. Totéž platí pro samozavírač.</p>
 <h2>Co kontrolovat průběžně</h2>
@@ -137,8 +139,8 @@ A = [
 <p>Dveře nikdy nezaklínujte a nepodkládejte rohožkou. Otevřené protipožární dveře ztrácejí smysl.</p>
 <h2>Nevyřazovat samozavírač</h2>
 <p>Samozavírač musí být funkční a nesmí se odpojovat. Právě on dveře dovře, i když na to nikdo nemyslí.</p>
-<h2>Nezanedbat roční kontrolu</h2>
-<p>Podle vyhlášky 246/2001 Sb. se protipožární dveře kontrolují nejméně jednou ročně.</p>""",
+<h2>Nezanedbat kontrolu a seřízení</h2>
+<p>Jestli vaše dveře potřebují pravidelnou roční kontrolu jako požární uzávěr, určuje požárně bezpečnostní řešení domu. Zeptejte se správce nebo SVJ. I tam, kde potřeba není, se vyplatí nechat dveře jednou za čas seřídit a promazat.</p>""",
  "cta":SERVIS,"cta_t":"Servis u prodejce","cta_x":"Kontrolu a seřízení vyřizuje prodejce, u kterého jste dveře koupili."},
 
 {"den":"2026-12-18","slug":"jak-dlouho-vydrzi-bezpecnostni-dvere","kat":"Výběr",
