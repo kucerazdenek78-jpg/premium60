@@ -50,3 +50,11 @@ použít web a upozornit Zdenka.
 ## Konvence
 - Statické HTML, GitHub Pages, větev `main`. Hover efekty jen v `@media (hover:hover)`.
 - Po změně: Playwright screenshot (desktop + 390 px), žádný horizontální scroll, žádné 404. Commity česky.
+
+## Počítadlo návštěv (od 28. 12. 2026)
+- `mereni.js` (na všech stránkách, vkládá ho `sestav.py`) posílá na `formulare.dvere.app/navsteva.php`: odkud návštěvník přišel (doména, utm, druh reklamního kódu), stránku,
+  30 sekund na webu, proklik na prodejce (web / telefon a WhatsApp / e-mail podle `prodejci.js`) a spuštění videa. Nic neukládá do prohlížeče, proto tu není cookie lišta.
+- Přehled: kartotéka → Správa → Využití aplikace → premium60.cz. Kód na NAS: `lib/web-premium60.php` (kopie v repu bezpecne-dvere, `nas/lib/`), vlastní tabulky `p60_*`, oddělené od bezpecne-dvere.cz.
+- `?nemerit=1` měření v prohlížeči vypne (naše zařízení), `?nemerit=0` zapne.
+- Změna rozsahu měření = upravit i `src/soukromi.html`. Nové video: název v `P60_VIDEA`, nový prodejce: název v `P60_PRODEJCI` (jinak se ukáže jen název souboru / doména).
+- Reklama vedoucí na premium60.cz potřebuje v odkazu `utm_source=facebook&utm_medium=placena&utm_campaign={{campaign.name}}`, jinak se placený Facebook nepozná.

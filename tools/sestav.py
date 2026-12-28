@@ -7,7 +7,7 @@ Při přechodu na vlastní doménu stačí změnit BASE (a doplnit soubor CNAME)
 import json, os, re, pathlib, subprocess, datetime
 
 BASE = 'https://premium60.cz/'
-VER = '20261228d'                                            # zvýšit při změně CSS/JS
+VER = '20261228e'                                            # zvýšit při změně CSS/JS
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 NAV = [('index.html#dekory', 'Dekory', 'dekory'), ('index.html#parametry', 'Parametry', 'parametry'),
@@ -62,13 +62,14 @@ FOOT = '''
 <footer class="pata"><div class="pata-in">
   <div><b>Dveře</b><a href="index.html#parametry">Technické parametry</a><a href="index.html#dekory">Dekory</a><a href="index.html#sestava">Co je v sestavě</a><a href="index.html#certifikace">Certifikace</a><a href="index.html#vyrobce">O výrobci GERDA</a></div>
   <div><b>Nákup</b><a href="kde-koupit.html">Kde koupit</a><a href="kde-koupit.html#stat-se-prodejcem">Stát se prodejcem</a></div>
-  <div><b>Servis</b><a href="servis-a-dokumenty.html">Servis a dokumenty</a><a href="dokumenty/premium-60-letak.pdf" target="_blank" rel="noopener">Leták PREMIUM 60 (PDF)</a><a href="servis-a-dokumenty.html#certifikaty">Certifikáty ke stažení</a><a href="rady.html">Rady</a></div>
+  <div><b>Servis</b><a href="servis-a-dokumenty.html">Servis a dokumenty</a><a href="dokumenty/premium-60-letak.pdf" target="_blank" rel="noopener">Leták PREMIUM 60 (PDF)</a><a href="servis-a-dokumenty.html#certifikaty">Certifikáty ke stažení</a><a href="rady.html">Rady</a><a href="soukromi.html">Soukromí a měření návštěv</a></div>
   <div><p>PREMIUM 60 vyrábí GERDA Sp. z o.o. (Polsko). Tento web provozuje prodejce, nejde o oficiální web výrobce. Ceny, montáž a záruční podmínky určuje vždy konkrétní prodejce, který dveře i servisuje.</p>
   <p>© <span class="cy">2026</span> Provozovatel webu: Zdeněk Kučera, IČ 64682676, DIČ CZ7801242768, Zd. Štěpánka 2764/1, 434 01 Most</p></div>
 </div></footer>
 
 <script src="prodejci.js?v={ver}"></script>
 <script src="site.js?v={ver}"></script>{scripts}
+<script src="mereni.js?v={ver}"></script>
 </body>
 </html>
 '''
