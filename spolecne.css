@@ -1,0 +1,26 @@
+/* PREMIUM 60 – společné pro celý web: písmo, barvy, hlavička a patička */
+/* Písmo Archivo – hostované na webu (fonts/, licence OFL), ne z Google Fonts */
+@font-face{font-family:Archivo;font-weight:400 800;font-stretch:100% 125%;font-display:swap;src:url(fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Archivo;font-weight:400 800;font-stretch:100% 125%;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--wall:#a9cbea;--floor:#4d83b3;--ink:#0b263c}
+.top{position:absolute;inset:0 0 auto;z-index:20;color:var(--ink);transition:color .4s;font:600 16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif}
+.top-in,.pata-in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+.top-in{display:flex;align-items:center;gap:26px;padding-block:18px}
+.top a{color:inherit;text-decoration:none}
+.top-logo{font-size:22px;font-weight:800;font-stretch:125%;letter-spacing:-.02em;white-space:nowrap;padding:6px 0}
+.top-nav{display:flex;gap:24px;margin-left:auto}.top-nav a{padding:10px 0}
+.top-nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.top .top-btn,.top summary{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border-radius:99px;background:var(--ink);color:var(--wall);font-weight:700;transition:background .4s,color .7s}
+.top details{display:none;position:relative;margin-left:auto}
+.top summary{list-style:none;cursor:pointer}.top summary::-webkit-details-marker{display:none}
+.top details div{position:absolute;right:0;top:54px;background:#fff;color:#0b263c;border-radius:14px;padding:8px 0;width:250px;box-shadow:0 14px 40px #0005}
+.top details div a{display:block;padding:12px 20px}
+.top :focus-visible,.pata :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.pata{background:#0b263c;color:#fff;padding:0;font:15px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif}
+.pata-in{display:grid;grid-template-columns:1fr 1fr 1fr 1.7fr;gap:28px 40px;padding-block:48px 60px}
+.pata b{display:block;font-size:16px;font-stretch:125%;margin-bottom:8px}
+.pata a{display:block;padding:5px 0;color:#fff;text-decoration:none}
+.pata p{margin:0 0 12px;color:#fff;max-width:80ch}
+@media(hover:hover){.top-nav a:hover,.pata a:hover{text-decoration:underline;text-underline-offset:6px}}
+@media(max-width:1000px){.top-nav,.top .top-btn{display:none}.top details{display:block}}
+@media(max-width:820px){.pata-in{grid-template-columns:1fr 1fr}.pata-in>div:last-child{grid-column:1/-1}}

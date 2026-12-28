@@ -4,16 +4,19 @@ Spuštění z kořene repa:  python3 tools/sestav.py
 Hlavička souboru v src/ (první řádek) je JSON v komentáři:
 <!-- {"title": "...", "description": "...", "nav": "index", "css": "...", "scripts": ["..."]} -->
 Při přechodu na vlastní doménu stačí změnit BASE (a doplnit soubor CNAME)."""
-import json, re, pathlib, subprocess, datetime
+import json, os, re, pathlib, subprocess, datetime
 
 BASE = 'https://premium60.cz/'
-VER = '20261112a'                                            # zvýšit při změně CSS/JS
+VER = '20261228a'                                            # zvýšit při změně CSS/JS
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-NAV = [('index.html#parametry', 'Parametry', 'parametry'),
-       ('index.html#dekory', 'Dekory', 'dekory'), ('kde-koupit.html', 'Kde koupit', 'kde-koupit'),
-       ('rady.html', 'Rady', 'rady'),
+NAV = [('index.html#dekory', 'Dekory', 'dekory'), ('index.html#parametry', 'Parametry', 'parametry'),
+       ('index.html#otazky', 'Otázky', 'otazky'), ('rady.html', 'Rady', 'rady'),
        ('servis-a-dokumenty.html', 'Servis a dokumenty', 'servis')]
+
+# úvod má vlastní vzhled (showroom.css), podstránky rozvržení ze style.css + premium.css a vzhled z podstranky.css
+CSS_UVOD = ['showroom.css', 'spolecne.css']
+CSS_PODSTRANKY = ['style.css', 'premium.css', 'podstranky.css', 'spolecne.css']
 
 HEAD = '''<!DOCTYPE html>
 <html lang="cs">
@@ -37,73 +40,32 @@ HEAD = '''<!DOCTYPE html>
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{description}">
   <meta name="twitter:image" content="{base}img/og-image.jpg">
-  <meta name="theme-color" content="#efe8de">
+  <meta name="theme-color" content="#a9cbea">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>{preload}
-  <link rel="stylesheet" href="style.css?v={ver}">
-  <link rel="stylesheet" href="premium.css?v={ver}">{css}{robots}{jsonld}
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo-latin-ext.woff2" as="font" type="font/woff2" crossorigin>{preload}{styly}{css}{robots}{jsonld}
 </head>
 <body>
 
-<nav class="navbar" id="navbar">
-  <div class="container">
-    <div class="nav-inner">
-      <a href="index.html" class="nav-logo nav-logo-word" aria-label="PREMIUM 60 – úvod">PREMIUM <b>60</b><small>RC3 · EI 60</small></a>
-      <ul class="nav-menu" id="navMenu">
-{nav}
-      </ul>
-      <div style="display:flex;align-items:center;gap:0.75rem;">
-        <a href="kde-koupit.html" class="btn btn-primary" style="padding:0.6rem 1.2rem;font-size:0.85rem;">Kde koupit</a>
-      </div>
-      <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
-    </div>
-  </div>
-</nav>
+<header class="top"><div class="top-in">
+  <a class="top-logo" href="index.html" aria-label="PREMIUM 60 – úvod">PREMIUM 60</a>
+  <nav class="top-nav" aria-label="Hlavní">{nav}</nav>
+  <a class="top-btn" href="kde-koupit.html">Kde koupit</a>
+  <details><summary>Menu</summary><div>{nav}<a href="kde-koupit.html">Kde koupit</a></div></details>
+</div></header>
+
 '''
 
 FOOT = '''
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="index.html" class="nav-logo-word" style="color:#fff;padding:0 0 .6rem">PREMIUM <b>60</b></a>
-        <p>Bezpečnostní bytové dveře RC3 s protipožární odolností EI 60. Výrobce GERDA.</p>
-      </div>
-      <div class="footer-col">
-        <h5>Dveře</h5>
-        <div class="footer-links">
-          <a href="index.html#parametry">Technické parametry</a>
-          <a href="index.html#dekory">Dekory</a>
-          <a href="index.html#sestava">Co je v sestavě</a>
-          <a href="index.html#certifikace">Certifikace</a>
-          <a href="index.html#vyrobce">O výrobci GERDA</a>
-        </div>
-      </div>
-      <div class="footer-col">
-        <h5>Nákup</h5>
-        <div class="footer-links">
-          <a href="kde-koupit.html">Kde koupit</a>
-          <a href="kde-koupit.html#stat-se-prodejcem">Stát se prodejcem</a>
-        </div>
-      </div>
-      <div class="footer-col">
-        <h5>Servis</h5>
-        <div class="footer-links">
-          <a href="servis-a-dokumenty.html">Servis a dokumenty</a>
-          <a href="dokumenty/premium-60-letak.pdf" target="_blank" rel="noopener">Leták PREMIUM 60 (PDF)</a>
-          <a href="servis-a-dokumenty.html#certifikaty">Certifikáty ke stažení</a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom" style="flex-direction:column;align-items:flex-start;gap:.6rem">
-      <p class="p-disclaimer">PREMIUM 60 vyrábí GERDA Sp. z o.o. (Polsko). Tento web provozuje prodejce, nejde o oficiální web výrobce. Ceny, montáž a záruční podmínky určuje vždy konkrétní prodejce, který dveře i servisuje.</p>
-      <span>© <span class="cy">2026</span> Provozovatel webu: Zdeněk Kučera, IČ 64682676, DIČ CZ7801242768, Zd. Štěpánka 2764/1, 434 01 Most</span>
-    </div>
-  </div>
-</footer>
+<footer class="pata"><div class="pata-in">
+  <div><b>Dveře</b><a href="index.html#parametry">Technické parametry</a><a href="index.html#dekory">Dekory</a><a href="index.html#sestava">Co je v sestavě</a><a href="index.html#certifikace">Certifikace</a><a href="index.html#vyrobce">O výrobci GERDA</a></div>
+  <div><b>Nákup</b><a href="kde-koupit.html">Kde koupit</a><a href="kde-koupit.html#stat-se-prodejcem">Stát se prodejcem</a></div>
+  <div><b>Servis</b><a href="servis-a-dokumenty.html">Servis a dokumenty</a><a href="dokumenty/premium-60-letak.pdf" target="_blank" rel="noopener">Leták PREMIUM 60 (PDF)</a><a href="servis-a-dokumenty.html#certifikaty">Certifikáty ke stažení</a><a href="rady.html">Rady</a></div>
+  <div><p>PREMIUM 60 vyrábí GERDA Sp. z o.o. (Polsko). Tento web provozuje prodejce, nejde o oficiální web výrobce. Ceny, montáž a záruční podmínky určuje vždy konkrétní prodejce, který dveře i servisuje.</p>
+  <p>© <span class="cy">2026</span> Provozovatel webu: Zdeněk Kučera, IČ 64682676, DIČ CZ7801242768, Zd. Štěpánka 2764/1, 434 01 Most</p></div>
+</div></footer>
 
 <script src="prodejci.js?v={ver}"></script>
 <script src="site.js?v={ver}"></script>{scripts}
@@ -179,9 +141,9 @@ def prerender():
         from playwright.sync_api import sync_playwright
     except ImportError:
         print('Prerender přeskočen (chybí playwright).'); return
-    sel = ['[data-prodejci]', '[data-map-legend]', '[data-servis]', '[data-kraje]', '.p-map']
+    sel = ['[data-prodejci]', '[data-map-legend]', '[data-servis]', '[data-kraje]', '[id="pick"]', '[id="dealer"]', '.p-map']
     with sync_playwright() as pw:
-        b = pw.chromium.launch(); pg = b.new_page()
+        b = pw.chromium.launch(executable_path=os.environ.get('CHROME') or None); pg = b.new_page()
         for f in sorted(ROOT.glob('*.html')):
             pg.goto(f.as_uri(), wait_until='load')
             html = f.read_text(encoding='utf-8')
@@ -207,11 +169,12 @@ def build():
         m = re.match(r'<!--\s*(\{.*?\})\s*-->\n', text, re.S)
         meta = json.loads(m.group(1)); body = text[m.end():]
         name = src.name
-        if '<!--MAPA-->' in body:
-            body = body.replace('<!--MAPA-->', (ROOT / 'tools' / 'mapa-kraju.svg').read_text(encoding='utf-8'))
+        mapa = (ROOT / 'tools' / 'mapa-kraju.svg').read_text(encoding='utf-8')
+        body = body.replace('<!--MAPA-->', mapa).replace('<!--MAPA-UVOD-->', mapa)
         url = BASE + ('' if name == 'index.html' else name)
-        nav = '\n'.join('        <li class="nav-item"><a href="{h}" class="nav-link{a}">{t}</a></li>'.format(
-            h=h, t=t, a=' active' if meta.get('nav') == k else '') for h, t, k in NAV)
+        nav = ''.join('<a href="{}"{}>{}</a>'.format(
+            h, ' aria-current="page"' if meta.get('nav') == k else '', t) for h, t, k in NAV)
+        styly = ''.join('\n  <link rel="stylesheet" href="{}?v={}">'.format(c, VER) for c in (CSS_UVOD if meta.get('uvod') else CSS_PODSTRANKY))
         css = ('\n  <style>\n' + meta['css'] + '\n  </style>') if meta.get('css') else ''
         robots = '\n  <meta name="robots" content="noindex">' if meta.get('noindex') else '\n  <meta name="robots" content="index, follow, max-image-preview:large">'
         preload = ('\n  <link rel="preload" as="image" href="' + meta['preload'] + '" fetchpriority="high">') if meta.get('preload') else ''
@@ -219,7 +182,7 @@ def build():
         jsonld_html = ''.join('\n  <script type="application/ld+json">' + json.dumps(x, ensure_ascii=False, separators=(',', ':')) + '</script>' for x in ld)
         scripts = ''.join('\n<script src="{}"></script>'.format(s.replace('{ver}', VER)) for s in meta.get('scripts', []))
         html = HEAD.format(title=meta['title'], description=meta['description'], url=url, base=BASE, ver=VER,
-                           css=css, robots=robots, nav=nav, preload=preload, jsonld=jsonld_html) + body + FOOT.format(ver=VER, scripts=scripts)
+                           styly=styly, css=css, robots=robots, nav=nav, preload=preload, jsonld=jsonld_html) + body + FOOT.format(ver=VER, scripts=scripts)
         html = clean_links(html)
         (ROOT / name).write_text(html, encoding='utf-8')
         if not meta.get('noindex'):

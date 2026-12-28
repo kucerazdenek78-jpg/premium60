@@ -1,0 +1,33 @@
+/* PREMIUM 60 – podstránky ve vzhledu úvodu (načítá se po style.css a premium.css, které dávají rozvržení) */
+:root{--radius:12px;--radius-lg:16px;--shadow-sm:none;--shadow:none;--bg:#eef2f6;--navy-light:#dceaf7}
+html{scroll-padding-top:24px}
+body{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-size:17px;color:#0b263c;--text:#0b263c;--text-muted:#40566a}
+.container{max-width:1240px;padding-inline:max(16px,4vw)}
+h1,h2,h3{font-stretch:125%;font-weight:750;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(28px,3.8vw,46px)}
+.p-sub{background:radial-gradient(ellipse 50% 90% at 72% 20%,#fff6,#fff0 70%),linear-gradient(#a9cbea 0 calc(100% - 26px),#4d83b3 0);color:#0b263c;padding:132px 0 74px}
+.p-sub h1{color:#0b263c;font-size:clamp(34px,5vw,66px);max-width:18ch;margin:0 0 16px}
+.p-sub p{color:#0b263c;font-size:19px}
+.p-sub .p-kicker,.section-label{display:none}
+.p-head.c{text-align:left;margin-left:0}
+.p-head,.p-note{max-width:62ch}
+.p-sub .p-kraje a{background:#0b263c;color:#a9cbea;border:0;min-height:46px;display:inline-flex;align-items:center;padding:8px 20px;font-size:16px}
+.btn{border-radius:99px;font-weight:700;min-height:50px;font-family:inherit;display:inline-flex;align-items:center}
+.btn-outline-white{color:#0b263c;border-color:#0b263c}
+.p-note{margin:0 0 2rem;background:none;padding:0;text-align:left;font-size:17px}
+.p-map .kraj{fill:#d3dde6}.p-map .kraj.on{fill:#2a6aa3}.p-map .kraj-lbl{font-family:Archivo,sans-serif}
+.p-dealer-kraj,.p-dealer-sidehead,.rady-card .rady-kat{text-transform:none;letter-spacing:0;font-size:15px;color:#2a6aa3}
+.p-dealer-top h3{font-size:clamp(24px,2.6vw,34px)}
+.p-dealer-contact,.p-dealer-side ul,.p-dealer-area,.p-doc p,.p-dealer-akce span,.p-legend span,.p-certdoc span,.rady-card .rady-perex{font-size:16px}
+.p-doc,.p-certdoc,.p-legend a,.rady-card{border:0;background:#eef2f6}
+.alt .p-doc,.alt .p-certdoc{background:#fff}
+.p-doc b,.rady-card b,.p-certdoc b{font-stretch:115%;font-size:19px;line-height:1.25}
+.rady-card .rady-date,.p-dealer-top small,.p-legend b small{font-size:15px}
+.p-become{border:0;background:#eef2f6}
+.review-stars,.review-avatar{display:none}
+.review-card{border:0;box-shadow:none;background:none;padding:0}.review-text{font-size:18px;font-style:normal;color:#0b263c}
+.review-name,.review-city{font-size:16px}
+.rady-article{font-size:18px;margin:0}.rady-article h2{font-size:26px}
+.rady-article p,.rady-article li{color:#0b263c}
+@media(max-width:600px){.p-sub{padding:112px 0 62px}}
+.btn-outline{border-color:#0b263c;color:#0b263c}

@@ -20,7 +20,13 @@ Samostatný **produktový web** bezpečnostních dveří PREMIUM 60 (výrobce GE
 - `tools/sestav.py`: `BASE` = adresa webu (https://premium60.cz/, doména u Forpsi, soubor CNAME),
   `VER` = verze CSS/JS (zvýšit při každé změně `*.css` / `*.js`).
 - `prodejci.js` = seznam prodejců po krajích (karty na úvodu a na Kde koupit). Nový prodejce = nový blok.
-- `style.css` = kopie základu z bezpecne-dvere.cz, `premium.css` = vzhled tohoto webu (barvy podle loga GERDA: #0b263c).
+- **Vzhled od 28. 12. 2026 („showroom“, schválil Zdeněk):** úvod má `showroom.css` + `showroom.js` (dekory, otevírání a zamykání dveří,
+  výběr prodejce), v `src/index.html` je v hlavičce `"uvod": true`. Podstránky mají rozvržení ze `style.css` + `premium.css`
+  a vzhled z `podstranky.css`. `spolecne.css` = písmo Archivo, hlavička a patička pro celý web.
+  Barva úvodu se mění podle dekoru (pole `D` v `showroom.js`), základ je modrá #a9cbea a tmavě modrá #0b263c.
+- Web **tyká**. Články v Radách (`tools/build_rady.py`) zatím vykají.
+- `img/dvere/*.webp` = dveře zvenku v šesti dekorech (podklady gerda.pl, upravené: koule zvenku, bez horního zámku).
+- Kotvy na úvodu (#konstrukce, #dekory, #sestava, #vybava, #parametry, #certifikace, #vyrobce, #prodejci, #otazky, #poradna) neměnit, vedou na ně odkazy.
 - Leták `dokumenty/premium-60-letak.pdf` je bez značky prodejce (místo na razítko). Zdroj `tools/letak.html`,
   PDF vytvoří `python3 tools/letak.py`.
 - Fotky dekorů, schéma čepů a kování jsou výřezy z původního letáku Bezpečných dveří (bez loga).
@@ -29,9 +35,9 @@ Samostatný **produktový web** bezpečnostních dveří PREMIUM 60 (výrobce GE
 - `sestav.py` generuje meta tagy (title ≤ 65 znaků, description ≤ 160), Open Graph/Twitter, `robots`, sitemap s `lastmod`
   a JSON-LD: BreadcrumbList všude, na úvodu WebSite + Product (cena 42 500 Kč) + FAQPage (z `<details>` v sekci #otazky),
   na Kde koupit ItemList prodejců (LocalBusiness) z `prodejci.js`.
-- Po sestavení `prerender()` (Playwright) vloží karty prodejců, mapu a legendu přímo do HTML, aby je vyhledávače viděly bez JS.
+- Po sestavení `prerender()` (Playwright, cestu k prohlížeči lze dát v proměnné `CHROME`) vloží karty prodejců, mapu a legendu přímo do HTML, aby je vyhledávače viděly bez JS.
 - Interní odkazy na úvod jsou `./` (ne `index.html`), shodně s canonical.
-- Obrázky: velké fotky ve WebP, všechny `<img>` mají width/height; písmo Inter hostované na webu (`fonts/`, @font-face v `premium.css`) – žádné Google Fonts (GDPR).
+- Obrázky: velké fotky ve WebP, všechny `<img>` mají width/height; písmo Archivo hostované na webu (`fonts/`, @font-face ve `spolecne.css`) – žádné Google Fonts (GDPR).
 - FAQ jen z ověřených údajů na webu – nic nepřidávat bez zdroje.
 
 ## Údaje o dveřích
