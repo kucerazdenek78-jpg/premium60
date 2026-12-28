@@ -7,7 +7,7 @@ Při přechodu na vlastní doménu stačí změnit BASE (a doplnit soubor CNAME)
 import json, os, re, pathlib, subprocess, datetime
 
 BASE = 'https://premium60.cz/'
-VER = '20261228a'                                            # zvýšit při změně CSS/JS
+VER = '20261228b'                                            # zvýšit při změně CSS/JS
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 NAV = [('index.html#dekory', 'Dekory', 'dekory'), ('index.html#parametry', 'Parametry', 'parametry'),

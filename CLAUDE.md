@@ -27,6 +27,8 @@ Samostatný **produktový web** bezpečnostních dveří PREMIUM 60 (výrobce GE
 - Web **tyká**. Články v Radách (`tools/build_rady.py`) zatím vykají.
 - `img/dvere/*.webp` = dveře zvenku v šesti dekorech (podklady gerda.pl, upravené: koule zvenku, bez horního zámku).
 - Kotvy na úvodu (#konstrukce, #dekory, #sestava, #vybava, #parametry, #certifikace, #vyrobce, #prodejci, #otazky, #poradna) neměnit, vedou na ně odkazy.
+- Videa na úvodu (#videa, `video/*.mp4` 720p + náhled .webp) jsou reely **bez loga Bezpečné dveře**, verze s logem sem nepatří. Načítají se až po kliknutí.
+  Scény jsou z AI: nechat u nich poznámku o ilustračních scénách a netvrdit, že dveře odolaly kladivu ve zkoušce.
 - Leták `dokumenty/premium-60-letak.pdf` je bez značky prodejce (místo na razítko). Zdroj `tools/letak.html`,
   PDF vytvoří `python3 tools/letak.py`.
 - Fotky dekorů, schéma čepů a kování jsou výřezy z původního letáku Bezpečných dveří (bez loga).
