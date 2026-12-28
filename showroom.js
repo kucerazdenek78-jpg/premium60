@@ -11,7 +11,7 @@ const draw=()=>{const d=D[val()],s=document.documentElement.style;s.setProperty(
 const pins=[13,20,42.5,46.5,50.5,80,87],fix=[8,24,40,57,74,91];
 $('cut').innerHTML=pins.map(y=>`<i class="pin a" style="top:${y}%"></i>`).join('')+'<i class="pin t"></i>'+fix.map(y=>`<i class="pin p" style="top:${y}%"></i>`).join('')+'<span class="leaf"><img data-d alt="Křídlo dveří se zamykacími čepy"></span>';
 $('lock').onclick=()=>{$('lock').textContent=$('cut').classList.toggle('free')?'Zamknout':'Odemknout'};
-all('[data-v]',b=>b.onclick=()=>{all('.vids video',x=>x.pause());const v=document.createElement('video'),n=b.dataset.v;v.controls=v.playsInline=true;v.poster=`video/${n}.webp`;v.src=`video/${n}.mp4`;v.setAttribute('aria-label',b.getAttribute('aria-label').replace('Přehrát v','V'));v.onplay=()=>all('.vids video',x=>x!==v&&x.pause());b.replaceWith(v);v.focus();v.play().catch(()=>{})});
+all('[data-v]',b=>b.onclick=()=>{all('.vids video',x=>x.pause());const v=document.createElement('video'),n=b.dataset.v;v.controls=v.playsInline=true;v.poster=`video/${n}-2.webp`;v.src=`video/${n}-2.mp4`;v.setAttribute('aria-label',b.getAttribute('aria-label').replace('Přehrát v','V'));v.onplay=()=>all('.vids video',x=>x!==v&&x.pause());b.replaceWith(v);v.focus();v.play().catch(()=>{})});
 $('door').onclick=$('hint').onclick=()=>{const o=$('door').classList.toggle('open');$('door').setAttribute('aria-pressed',o);$('door').setAttribute('aria-label',o?'Zavřít dveře':'Otevřít dveře');$('hint').textContent=o?'Zavři je':'Otevři je'};
 all('.sw button',b=>b.onclick=()=>{$('d'+b.dataset.i).checked=true;draw()});
 $('f').onchange=draw;$('f').onsubmit=e=>e.preventDefault();
